@@ -1,12 +1,15 @@
 import { Form, Head } from '@inertiajs/react';
 import InputError from '@/components/input-error';
+import RobloxIcon from '@/components/roblox-icon';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
 import AuthLayout from '@/layouts/auth-layout';
 import { login } from '@/routes';
+import { redirect as robloxRedirect } from '@/routes/auth/roblox';
 import { store } from '@/routes/register';
 
 export default function Register() {
@@ -99,6 +102,25 @@ export default function Register() {
                                 Create account
                             </Button>
                         </div>
+
+                        <div className="relative flex items-center">
+                            <Separator className="flex-1" />
+                            <span className="mx-4 text-xs font-medium uppercase text-muted-foreground">
+                                Or continue with
+                            </span>
+                            <Separator className="flex-1" />
+                        </div>
+
+                        <Button
+                            variant="outline"
+                            className="w-full"
+                            asChild
+                        >
+                            <a href={robloxRedirect.url()}>
+                                <RobloxIcon className="mr-2 h-4 w-4" />
+                                Login with Roblox
+                            </a>
+                        </Button>
 
                         <div className="text-center text-sm text-muted-foreground">
                             Already have an account?{' '}

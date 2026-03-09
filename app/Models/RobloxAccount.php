@@ -22,6 +22,9 @@ class RobloxAccount extends Model
         'verified_at',
         'last_synced_at',
         'is_active',
+        'access_token',
+        'refresh_token',
+        'token_expires_at',
     ];
 
     /**
@@ -36,6 +39,7 @@ class RobloxAccount extends Model
             'verified_at' => 'datetime',
             'last_synced_at' => 'datetime',
             'is_active' => 'boolean',
+            'token_expires_at' => 'datetime',
         ];
     }
 
@@ -47,5 +51,37 @@ class RobloxAccount extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Determine if the access token is expired.
+     */
+    public function isTokenExpired(): bool
+    {
+        return $this->token_expires_at === null || $this->token_expires_at->isPast();
+    }
+
+    /**
+     * Refresh the access token.
+     */
+    public function refreshAccessToken(\App\Services\RobloxApiService $apiService): bool
+    {
+        if (! $this->refresh_token) {
+            return false;
+        }
+
+        $tokens = $apiService->refreshTokens($this->refresh_token);
+
+        if (! $tokens) {
+            return false;
+        }
+
+        $this->update([
+            'access_token' => $tokens['access_token'],
+            'refresh_token' => $tokens['refresh_token'] ?? $this->refresh_token,
+            'token_expires_at' => now()->addSeconds($tokens['expires_in']),
+        ]);
+
+        return true;
     }
 }

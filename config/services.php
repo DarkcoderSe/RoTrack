@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'roblox' => [
+        'client_id' => env('ROBLOX_CLIENT_ID'),
+        'client_secret' => env('ROBLOX_CLIENT_SECRET'),
+        'redirect' => env('ROBLOX_REDIRECT_URI'),
+    ],
+
 ];
