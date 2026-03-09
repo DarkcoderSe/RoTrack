@@ -87,6 +87,12 @@ class PortfolioService
         // Fetch missing thumbnails in batch
         $this->syncMissingThumbnails($user);
 
+        // Update user avatar
+        $newAvatarUrl = $this->robloxApiService->getUserAvatar((int) $user->roblox_id);
+        if ($newAvatarUrl) {
+            $user->update(['roblox_avatar_url' => $newAvatarUrl]);
+        }
+
         // Record snapshot
         $this->recordPortfolioSnapshot($user);
 

@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/pagination";
 import { SearchIcon, BoxIcon } from "lucide-react";
 import { useState, useEffect } from "react";
-import { useDebounce } from "@/hooks/use-debounce"; // Assuming a debounce hook exists or will be added
+import { useDebounce } from "@/hooks/use-debounce";
 
 interface ItemsProps {
     items: {
@@ -40,10 +40,16 @@ interface ItemsProps {
 export default function Items({ items, filters }: ItemsProps) {
     const [search, setSearch] = useState(filters.search || '');
     const debouncedSearch = useDebounce(search, 500);
+    const itemsIndexUrl = '/portfolio/items';
 
     useEffect(() => {
-        if (debouncedSearch !== filters.search) {
-            router.get('/portfolio/items', { ...filters, search: debouncedSearch, page: 1 }, {
+        const currentSearch = filters.search || '';
+        if (debouncedSearch !== currentSearch) {
+            router.get(itemsIndexUrl, {
+                ...filters, 
+                search: debouncedSearch || undefined, 
+                page: 1 
+            }, {
                 preserveState: true,
                 replace: true,
             });
@@ -51,7 +57,7 @@ export default function Items({ items, filters }: ItemsProps) {
     }, [debouncedSearch]);
 
     const handleSortChange = (value: string) => {
-        router.get('/portfolio/items', { ...filters, sort: value, page: 1 }, {
+        router.get(itemsIndexUrl, { ...filters, sort: value, page: 1 }, {
             preserveState: true,
         });
     };

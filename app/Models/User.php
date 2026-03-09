@@ -14,6 +14,15 @@ class User extends Authenticatable
     use HasFactory, Notifiable, TwoFactorAuthenticatable;
 
     /**
+     * The accessors to append to the model's array form.
+     *
+     * @var list<string>
+     */
+    protected $appends = [
+        'avatar',
+    ];
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
@@ -40,6 +49,14 @@ class User extends Authenticatable
         'two_factor_recovery_codes',
         'remember_token',
     ];
+
+    /**
+     * Get the user's avatar.
+     */
+    public function getAvatarAttribute(): ?string
+    {
+        return $this->roblox_avatar_url;
+    }
 
     /**
      * Get the attributes that should be cast.

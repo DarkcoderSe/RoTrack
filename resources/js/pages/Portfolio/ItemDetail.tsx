@@ -1,23 +1,23 @@
 import AppLayout from "@/layouts/app-layout";
 import { Head, Link } from "@inertiajs/react";
-import { 
-    Breadcrumb, 
-    BreadcrumbItem, 
-    BreadcrumbLink, 
-    BreadcrumbList, 
-    BreadcrumbPage, 
-    BreadcrumbSeparator 
+import {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { 
-    Line, 
-    LineChart, 
-    ResponsiveContainer, 
-    Tooltip, 
-    XAxis, 
+import {
+    Line,
+    LineChart,
+    ResponsiveContainer,
+    Tooltip,
+    XAxis,
     YAxis,
-    CartesianGrid 
+    CartesianGrid
 } from "recharts";
 import { formatRAP, formatDate } from "@/lib/formatters";
 import ItemThumbnail from "@/components/portfolio/ItemThumbnail";
@@ -62,44 +62,24 @@ export default function ItemDetail({ item, history }: ItemDetailProps) {
 
     return (
         <AppLayout breadcrumbs={[
-            { title: 'Dashboard', href: '/dashboard' }, 
+            { title: 'Dashboard', href: '/dashboard' },
             { title: 'My Collection', href: '/portfolio/items' },
             { title: item.name, href: `/portfolio/items/${item.roblox_item_id}` }
         ]}>
             <Head title={item.name} />
 
             <div className="flex flex-col gap-8 p-4 md:p-8">
-                {/* Breadcrumbs */}
-                <Breadcrumb>
-                    <BreadcrumbList>
-                        <BreadcrumbItem>
-                            <BreadcrumbLink asChild>
-                                <Link href="/dashboard">Dashboard</Link>
-                            </BreadcrumbLink>
-                        </BreadcrumbItem>
-                        <BreadcrumbSeparator />
-                        <BreadcrumbItem>
-                            <BreadcrumbLink asChild>
-                                <Link href="/portfolio/items">My Collection</Link>
-                            </BreadcrumbLink>
-                        </BreadcrumbItem>
-                        <BreadcrumbSeparator />
-                        <BreadcrumbItem>
-                            <BreadcrumbPage>{item.name}</BreadcrumbPage>
-                        </BreadcrumbItem>
-                    </BreadcrumbList>
-                </Breadcrumb>
 
                 <div className="grid gap-8 lg:grid-cols-5">
                     {/* Left Column - Item Info */}
                     <div className="lg:col-span-2 flex flex-col gap-6">
                         <Card className="overflow-hidden">
                             <div className="aspect-square relative flex items-center justify-center bg-accent/10">
-                                <ItemThumbnail 
-                                    src={item.thumbnail_url} 
-                                    name={item.name} 
-                                    size="xl" 
-                                    className="h-full w-full rounded-none" 
+                                <ItemThumbnail
+                                    src={item.thumbnail_url}
+                                    name={item.name}
+                                    size="xl"
+                                    className="h-full w-full rounded-none"
                                 />
                             </div>
                             <CardContent className="p-6">
@@ -166,8 +146,8 @@ export default function ItemDetail({ item, history }: ItemDetailProps) {
                                         <ResponsiveContainer width="100%" height="100%">
                                             <LineChart data={history}>
                                                 <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-muted" />
-                                                <XAxis 
-                                                    dataKey="date" 
+                                                <XAxis
+                                                    dataKey="date"
                                                     tickFormatter={(str) => {
                                                         const date = new Date(str);
                                                         return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -177,17 +157,17 @@ export default function ItemDetail({ item, history }: ItemDetailProps) {
                                                     axisLine={false}
                                                     tickLine={false}
                                                 />
-                                                <YAxis 
+                                                <YAxis
                                                     tickFormatter={formatYAxis}
                                                     tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
                                                     axisLine={false}
                                                     tickLine={false}
                                                 />
                                                 <Tooltip content={<CustomTooltip />} />
-                                                <Line 
-                                                    type="monotone" 
-                                                    dataKey="value" 
-                                                    stroke="hsl(var(--primary))" 
+                                                <Line
+                                                    type="monotone"
+                                                    dataKey="value"
+                                                    stroke="hsl(var(--primary))"
                                                     strokeWidth={2}
                                                     dot={false}
                                                     activeDot={{ r: 4 }}

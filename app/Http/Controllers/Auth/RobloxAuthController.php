@@ -70,6 +70,10 @@ class RobloxAuthController extends Controller
         $avatarUrl = $userInfo['picture'] ?? null;
         $emailVerified = $userInfo['email_verified'] ?? false;
 
+        if (! $avatarUrl) {
+            $avatarUrl = $this->robloxApiService->getUserAvatar((int) $robloxId);
+        }
+
         /** @var User|null $user */
         $user = User::where('roblox_id', $robloxId)->first();
 

@@ -223,10 +223,10 @@ class RobloxApiService
                     return $exception instanceof \Illuminate\Http\Client\ConnectionException;
                 })
                 ->get('https://thumbnails.roblox.com/v1/users/avatar-headshot', [
-                    'userIds' => $robloxId,
+                    'userIds' => (string) $robloxId,
                     'size' => '150x150',
                     'format' => 'Png',
-                    'isCircular' => false,
+                    'isCircular' => 'false',
                 ]);
 
             if ($response->successful()) {
@@ -388,7 +388,7 @@ class RobloxApiService
                     'assetIds' => implode(',', $chunk),
                     'size' => '150x150',
                     'format' => 'Png',
-                    'isCircular' => false,
+                    'isCircular' => 'false',
                 ]);
 
                 if ($response->successful()) {
